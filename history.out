@@ -1,0 +1,76 @@
+    1  whoami
+    2  hostname
+    3  sudo -v
+    4  ping -c 4 8.8.8.8 > ~/ping.out
+    5  cat ~/ping.out
+    6  sudo dnf upgrade -y
+    7  sudo dnf install -y nginx libcap-ng-utils libcap acl dnf-plugins-core git curl 
+    8  dnf download --destdir=/tmp tcpdump
+    9  sudo rpm -ivh /tnp/tcpdump-4.99.5-1.red80.x86_64.rpm
+   10  sudo rpm -ivh /tmp/tcpdump-4.99.5-1.red80.x86_64.rpm
+   11  rpm -q tcpdump 
+   12  sudo dnf history > ~/dnf.out
+   13  sudo poweroff 
+   14  uname -r
+   15  lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+   16  sudo grubby --set-default /boot/vmlinuz-6.12.92-1.red80.x86_64 
+   17  sudo grubby --default-kernel
+   18  sudo fdisk /dev/sdb
+   19  lsblk /dev/sdb
+   20  sudo mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+   21  sudo mkdir -p /mephi-web
+   22  sudo cp -a /etc/fstab /etc/fstab.before-mephi
+   23  echo 'LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 2' | sudo tee -a /etc/fstab
+   24  sudo systemctl daemon-reload
+   25  sudo mount /mephi-web
+   26  findmnt /mephi-web
+   27  sudo findmnt --verify --verbose
+   28  sudo systemctl enable --now nginx
+   29  systemctl is-active nginx
+   30  systemctl is-enabled nginx
+   31  sudo journalctl -u nginx -b > ~/journalctl.out 
+   32  sudo grep -nE 'include|listen|server_name|root' /etc/nginx/nginx.conf
+   33  getenforce
+   34  echo 'Hello from Student: M265303' | sudo tee /mephi-web/index.html
+   35  sudo chmod 755 /mephi-web
+   36  sudo chmod 644 /mephi-web/index.html 
+   37  sudo cp -a /etc/nginx/nginx.conf /etc/nginx/nginx.conf.before-mephi
+   38  sudo sed -i 's@/usr/share/nginx/html@/mephi-web@g' /etc/nginx/nginx.conf
+   39  sudo nginx -t
+   40  sudo dnf install -y policycoreutils-python-utils
+   41  sudo semanage fcontext -a -t httpd_sys_content_t '/mephi-web(/.*)?'
+   42  sudo restorecon -Rv /mephi-web
+   43  sudo systemctl reload nginx
+   44  curl https://localhost/
+   45  curl http://localhost/
+   46  curl http://localhost/ > ~/curl.out
+   47  getenforce > ~/getenforce.out
+   48  stat /mephi-web > ~/ stat.out
+   49  sudo journalctl -u nginx -b > ~/journalctl.out
+   50  sudo dnf history > ~/dnf.out
+   51  sudo reboot
+   52  uname -r
+   53  findmnt /mephi-web 
+   54  systemctl is-active nginx
+   55  getenforce 
+   56  curl http://localhos/
+   57  curl http://localhost/
+   58  getent passwd user1
+   59  getent passwd 5501
+   60  sudo useradd -m -u 5501 user1
+   61  command -v tcpdump 
+   62  sudo chmod u-s /usr/sbin/tcpdump 
+   63  sudo setcap cap_net_raw, cap_net_admin=eip /usr/sbin/tcpdump 
+   64  getcap /usr/sbin/tcpdump 
+   65  id user1
+   66* sudo
+   67  sudo setcap cap_net_raw,cap_net_admin=eip /usr/sbin/tcpdump 
+   68  getcap /usr/sbin/tcpdump 
+   69  sudo -u user1 tcpdump -i any -c 33 -nn
+   70  sudo -u user1 tcpdump -i any -c 3 -nn
+   71  getcap /usr/sbin/tcpdump > ~/getcap.out
+   72  mkdir -p ~/mephi-results
+   73  cp ~/ping.out ~/dnf.out ~/getcap.out ~/getenforce.out ~/curl.out ~/mephi-results/
+   74  sudo journalctl -u nginx -b > ~/mephi-results/journalctl.out
+   75  stat /mephi-web > ~/mephi-results/stat.out
+   76  history > ~/mephi-results/history.out
